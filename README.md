@@ -40,7 +40,8 @@ Dai consigli dell'autore (*Winning the Revolution*, Philip duBarry) e dei giocat
   che rende di più in media, spostando un gettone alla volta. Conta anche quello che prendono gli altri, soprattutto
   chi è in testa, ma senza guerre a due.
 - Livelli: *Facile* (poche simulazioni, molto imprevedibile), *Normale*, *Esperto* (più simulazioni e avversari furbi).
-  In 24 partite automatiche l'Esperto vince più spesso degli altri livelli.
+  In 120 partite automatiche fra i tre livelli l'Esperto ha vinto il 30% delle volte, il Normale il 25%, il Facile il 19%
+  (punti medi 169, 167 e 148): la differenza fra Esperto e Normale è piccola, quella con il Facile netta.
 
 ## Online
 

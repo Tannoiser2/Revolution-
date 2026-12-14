@@ -20,7 +20,7 @@ const LAMBDA := 0.55
 static var LIVELLI := {
 	"facile": {"iter": 25, "camp": 6, "temp": 2.5, "furbi": 0},
 	"normale": {"iter": 100, "camp": 12, "temp": 0.5, "furbi": 2},
-	"esperto": {"iter": 320, "camp": 24, "temp": 0.0, "furbi": 4},
+	"esperto": {"iter": 200, "camp": 20, "temp": 0.5, "furbi": 4},
 	"rapido": {"iter": 18, "camp": 4, "temp": 0.0, "furbi": 0},
 }
 const NOMI_LIVELLI := {"facile": "Facile", "normale": "Normale", "esperto": "Esperto"}

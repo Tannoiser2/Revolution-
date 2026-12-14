@@ -7,9 +7,12 @@ func _init() -> void:
 	var corto := "corto" in args
 	var partite := 4 if corto else 30
 	var livelli_scelti: Array = []
+	var seme_base := 1000
 	for a in args:
 		if a.begins_with("livelli="):
 			livelli_scelti = a.substr(8).split(",")
+		elif a.begins_with("seme="):
+			seme_base = int(a.substr(5))
 		elif a.begins_with("partite="):
 			partite = int(a.substr(8))
 		elif a.begins_with("esp="):
@@ -33,7 +36,8 @@ func _init() -> void:
 			var liv: String = livelli_scelti[i % livelli_scelti.size()] if livelli_scelti.size() else ["normale", "esperto", "facile", "normale"][i]
 			gs.append({"nome": "%s-%d" % [liv, i], "colore": i, "tipo": "ia", "car": i % Regole.CARATTERI.size(), "liv": liv})
 		var m := Motore.new()
-		m.nuova(gs, {"rimborsi": p % 3 == 1, "bonus": p % 3 == 2}, 1000 + p)
+		m.nuova(gs, {"rimborsi": p % 3 == 1, "bonus": p % 3 == 2}, seme_base + p)
+		rng.seed = seme_base * 7 + p
 		var passi := 0
 		while m.s.fase != "fine" and passi < 5000:
 			passi += 1

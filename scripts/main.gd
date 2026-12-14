@@ -110,6 +110,9 @@ func _ready() -> void:
 		if p.has("io"):
 			locali = ["Stefano"]
 			n = mini(n, 3)
+		if p.has("due"):
+			locali = ["Stefano", "Giulia"]
+			n = mini(n, 2)
 		for i in n:
 			ia_menu.append({"liv": ["normale", "esperto", "facile"][i % 3]})
 		if p.has("veloce"):
@@ -1343,7 +1346,7 @@ func _disegna_zoom() -> void:
 	var h := w * 272.0 / 440.0
 	var r := Rect2((s.x - w) / 2, 40, w, h)
 	draw_texture_rect(tex_pers[p.id], r, false)
-	var box := Rect2(r.position.x, r.end.y + 16, w, minf(320.0, s.y - r.end.y - 120))
+	var box := Rect2(r.position.x, r.end.y + 16, w, minf(210.0, s.y - r.end.y - 120))
 	_pergamena(box)
 	_paragrafo(box.grow(-20), _descrizione(p), f_testo, 24, INCHIOSTRO)
 	_bottone(Rect2(s.x / 2 - 110, box.end.y + 14, 220, 60), "Chiudi", func(): sovrapposto = "", ROSSO, 26)
