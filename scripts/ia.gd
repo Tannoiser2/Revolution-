@@ -17,9 +17,9 @@ extends RefCounted
 
 const PESI_NORMALI := {"F": 4.2, "R": 2.6, "O": 1.0}
 ## quanto conta per l'IA quello che guadagnano gli avversari (0 = pensa solo ai suoi punti).
-## Con 0.55 chi era indietro sprecava la partita a danneggiare chi era in testa (Spia, Speziale) e finiva a 20-40 punti:
-## con 0.35, su 36 partite di prova a 4 IA, lo scarto medio fra primo e ultimo scende da 132 a 120 e le partite con
-## l'ultimo sotto i 60 punti da 12 a 7.
+## Prove con tests/diagnosi.gd (150 partite a 4): cambiare questo peso o quello di chi è in testa non cambia lo scarto
+## fra primo e ultimo (circa 120 punti), uguale a quello di giocatori che offrono a caso: lo scarto viene dal gioco
+## (luoghi da 20-50 punti che vanno solo a chi ha più cubi), non dall'IA.
 static var LAMBDA := 0.55
 ## quanto si bada a chi è in testa: peso = LAMBDA/(n-1) * clamp(1 + distacco / CAPO_SCALA, CAPO_MIN, CAPO_MAX)
 static var CAPO_SCALA := 40.0
@@ -459,6 +459,7 @@ static func _offerta(ctx: Dictionary, m: Motore, me: int, rng: RandomNumberGener
 	for k in 6:
 		var off := alloca(miei, borsa, rng, 0.05 + 0.15 * k, float(car.get("rischio", 0.5)))
 		cand.append([valuta.call(off), off])
+	cand.sort_custom(func(a, b): return a[0] > b[0])
 	var best: Array = cand[0][1]
 	var bv: float = cand[0][0]
 	# ricerca locale: sposta un gettone (o tutti quelli di un tipo) da un personaggio a un altro
