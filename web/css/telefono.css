@@ -1,0 +1,94 @@
+@font-face { font-family: 'Fell'; src: url('../font/IMFellEnglishSC.ttf'); }
+@font-face { font-family: 'Caslon'; src: url('../font/LibreCaslonText.ttf'); font-weight: 400 700; }
+@font-face { font-family: 'Caslon'; src: url('../font/LibreCaslonText-Italic.ttf'); font-weight: 400 700; font-style: italic; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: #1d140f repeating-linear-gradient(178deg, rgba(58,38,24,.35) 0 3px, transparent 3px 19px);
+  color: #24170f; font-family: 'Caslon', Georgia, serif; overflow: hidden; touch-action: manipulation; }
+#app { height: 100dvh; display: flex; flex-direction: column; padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)); gap: 6px; }
+button { font-family: 'Caslon', serif; font-weight: 700; cursor: pointer; }
+.logo { font-family: 'Fell', serif; color: #d6a43a; font-size: 56px; text-align: center; margin-top: 4vh; text-shadow: 0 4px 0 #000; }
+.motto { text-align: center; color: #f2e4c2; font-style: italic; font-size: 18px; margin-bottom: 14px; }
+.foglio { background: #f2e4c2; border: 3px solid #8f6a1e; border-radius: 12px; padding: 14px; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
+.campo { width: 100%; font-family: 'Caslon', serif; font-size: 22px; padding: 10px 12px; margin: 6px 0; border: 2px solid #8f6a1e; border-radius: 10px; background: #fff8e6; color: #24170f; }
+.campo.codice { text-transform: uppercase; letter-spacing: 8px; text-align: center; font-family: 'Fell', serif; font-size: 30px; }
+.bottone { border: 3px solid #24170f; border-radius: 12px; color: #f2e4c2; font-size: 19px; padding: 10px 12px; background: #a8231b; box-shadow: 0 3px 0 rgba(0,0,0,.4); white-space: nowrap; }
+.bottone:active { transform: translateY(2px); box-shadow: none; }
+.bottone.verde { background: #3f7a3a; }
+.bottone.blu { background: #2f4a6b; }
+.bottone.grigio { background: #7d6c5a; }
+.bottone[disabled] { opacity: .45; }
+.bottone.largo { width: 100%; margin-top: 8px; }
+.errore { color: #a8231b; font-weight: 700; min-height: 22px; margin-top: 6px; }
+.piccolo { font-size: 14px; color: #7d6c5a; font-style: italic; }
+.attesa { color: #f2e4c2; text-align: center; font-size: 18px; }
+/* testata */
+.testa { display: flex; align-items: center; gap: 8px; background: #3a2618; border: 2px solid #8f6a1e; border-radius: 10px; padding: 4px 8px; color: #f2e4c2; min-height: 48px; }
+.testa img.bomba { width: 38px; height: 38px; }
+.testa .nome { font-weight: 700; font-size: 18px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.testa .punti { font-weight: 700; font-size: 26px; color: #d6a43a; }
+.fase { font-family: 'Fell', serif; color: #d6a43a; font-size: 20px; text-align: center; min-height: 24px; }
+.schede { display: flex; gap: 6px; }
+.schede button { flex: 1 1 0; min-width: 0; font-size: 16px; padding: 7px 4px; border-radius: 10px; border: 2px solid #8f6a1e; background: #3a2618; color: #f2e4c2; }
+.schede button.su { background: #d6a43a; color: #24170f; border-color: #24170f; }
+.corpo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+/* gettoni da scegliere */
+.borsa { display: flex; gap: 6px; }
+.borsa button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px; border-radius: 10px; border: 2px solid rgba(36,23,15,.4); background: #f2e4c2; color: #24170f; font-size: 24px; }
+.borsa button.su { background: #d6a43a; border: 3px solid #24170f; }
+.borsa button img { height: 34px; }
+.borsa button.vuoto { opacity: .5; }
+/* tessere dei personaggi */
+.griglia { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 5px; }
+.tessera { position: relative; border-radius: 8px; background-size: cover; background-position: center; color: #fbeccb; text-align: center;
+  display: flex; flex-direction: column; justify-content: flex-start; padding: 4px 3px 2px; min-height: 0; overflow: hidden; border: 2px solid rgba(0,0,0,.6); }
+.tessera .titolo { font-family: 'Fell', serif; font-size: clamp(13px, 4.2vw, 19px); line-height: 1.05; text-shadow: 0 2px 2px #000; }
+.tessera .eff { font-size: clamp(10px, 2.9vw, 13px); line-height: 1.15; text-shadow: 0 1px 2px #000; margin-top: 1px; }
+.tessera .dove { font-size: clamp(10px, 2.9vw, 13px); font-style: italic; color: #ffe7a8; text-shadow: 0 1px 2px #000; }
+.tessera.mia { border: 3px solid #d6a43a; box-shadow: 0 0 0 2px #24170f inset; }
+.tessera.no { filter: grayscale(.6) brightness(.6); }
+.tessera.corrente { border: 3px solid #d6a43a; box-shadow: 0 0 12px #d6a43a; }
+.tessera .vincitore { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; }
+.tessera .pari { position: absolute; top: 2px; right: 4px; font-size: 12px; font-weight: 700; }
+.gettoni { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 1px; border-radius: 6px; padding: 0 3px; border: 1px solid #24170f; color: #24170f; font-weight: 700; font-size: 12px; line-height: 18px; }
+.chip img { height: 15px; }
+.chip.perde { opacity: .45; }
+.chip.vince { border: 2px solid #d6a43a; }
+.chip.mio { background: #f2e4c2; font-size: 15px; line-height: 22px; padding: 1px 5px; }
+.chip.mio img { height: 19px; }
+.comandi { display: flex; gap: 6px; }
+.comandi .bottone { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 17px; }
+.comandi .bottone.grande { flex: 2 1 0; }
+.avviso { background: #f2e4c2; border: 2px solid #8f6a1e; border-radius: 10px; padding: 6px 10px; font-size: 15px; }
+.avviso.errore { background: #f6d4cc; border-color: #a8231b; }
+/* città */
+.lista { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.riga { background: #f2e4c2; border: 2px solid #8f6a1e; border-radius: 10px; padding: 6px 8px; display: flex; align-items: center; gap: 8px; }
+.riga img.bomba { width: 30px; height: 30px; }
+.riga .n { flex: 1 1 auto; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .p { font-weight: 700; font-size: 22px; }
+.mini { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; margin-left: 4px; }
+.mini img { height: 18px; }
+.area { background: #f2e4c2; border: 2px solid #8f6a1e; border-radius: 10px; padding: 5px 8px; }
+.area .t { display: flex; justify-content: space-between; font-weight: 700; }
+.cubi { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.cubo { width: 30px; height: 30px; border-radius: 4px; border: 2px solid #24170f; box-shadow: 2px 2px 0 rgba(0,0,0,.35); }
+.cubo.libero { background: #fff8e6 !important; border-style: dashed; opacity: .6; box-shadow: none; }
+.cubo.tocca { outline: 3px solid #2f4a6b; outline-offset: 1px; }
+.cubo.scelto { outline: 4px solid #d6a43a; outline-offset: 1px; }
+.cubo.prot { opacity: .5; }
+.diario { background: #f2e4c2; border: 2px solid #8f6a1e; border-radius: 10px; padding: 6px 8px; font-size: 14px; }
+.diario div { padding: 2px 0; border-bottom: 1px solid rgba(143,106,30,.25); }
+.regole { background: #f2e4c2; border: 2px solid #8f6a1e; border-radius: 10px; padding: 8px 10px; font-size: 15px; line-height: 1.35; }
+.regole h3 { font-family: 'Fell', serif; font-weight: normal; color: #a8231b; margin: 8px 0 4px; font-size: 21px; }
+table.fine { width: 100%; border-collapse: collapse; background: #f2e4c2; border-radius: 10px; overflow: hidden; font-size: 15px; }
+table.fine td, table.fine th { padding: 4px 6px; border-bottom: 1px solid rgba(143,106,30,.35); text-align: center; }
+table.fine td:first-child, table.fine th:first-child { text-align: left; }
+
+.luoghi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.area.piccola { padding: 4px 6px; }
+.area.piccola .t { font-size: 15px; }
+.area.piccola .chi { font-size: 13px; font-style: italic; color: #7d6c5a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.area.piccola .cubi { gap: 3px; margin-top: 2px; }
+.area.piccola .cubo { width: 17px; height: 17px; border-width: 1px; box-shadow: 1px 1px 0 rgba(0,0,0,.35); }
