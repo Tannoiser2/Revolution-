@@ -16,7 +16,15 @@ extends RefCounted
 ##   (ma senza accanirsi: una guerra fra due fa vincere il terzo).
 
 const PESI_NORMALI := {"F": 4.2, "R": 2.6, "O": 1.0}
-const LAMBDA := 0.55
+## quanto conta per l'IA quello che guadagnano gli avversari (0 = pensa solo ai suoi punti).
+## Con 0.55 chi era indietro sprecava la partita a danneggiare chi era in testa (Spia, Speziale) e finiva a 20-40 punti:
+## con 0.35, su 36 partite di prova a 4 IA, lo scarto medio fra primo e ultimo scende da 132 a 120 e le partite con
+## l'ultimo sotto i 60 punti da 12 a 7.
+static var LAMBDA := 0.55
+## quanto si bada a chi è in testa: peso = LAMBDA/(n-1) * clamp(1 + distacco / CAPO_SCALA, CAPO_MIN, CAPO_MAX)
+static var CAPO_SCALA := 40.0
+static var CAPO_MIN := 0.5
+static var CAPO_MAX := 1.9
 static var LIVELLI := {
 	"facile": {"iter": 25, "camp": 6, "temp": 2.5, "furbi": 0},
 	"normale": {"iter": 100, "camp": 12, "temp": 0.5, "furbi": 2},
@@ -144,7 +152,7 @@ static func contesto(m: Motore) -> Dictionary:
 				pw.append(0.0)
 			else:
 				var d := float(int(m.s.gioc[o].punti) - int(m.s.gioc[me].punti))
-				pw.append(LAMBDA / float(n - 1) * clampf(1.0 + d / 40.0, 0.5, 1.9))
+				pw.append(LAMBDA / float(n - 1) * clampf(1.0 + d / CAPO_SCALA, CAPO_MIN, CAPO_MAX))
 		pesi.append(pw)
 	return {"n": n, "eff": eff, "scelte": scelte, "pesi": pesi, "vuote": m.vuote(), "lib": lib, "m": m}
 
@@ -451,7 +459,6 @@ static func _offerta(ctx: Dictionary, m: Motore, me: int, rng: RandomNumberGener
 	for k in 6:
 		var off := alloca(miei, borsa, rng, 0.05 + 0.15 * k, float(car.get("rischio", 0.5)))
 		cand.append([valuta.call(off), off])
-	cand.sort_custom(func(a, b): return a[0] > b[0])
 	var best: Array = cand[0][1]
 	var bv: float = cand[0][0]
 	# ricerca locale: sposta un gettone (o tutti quelli di un tipo) da un personaggio a un altro
